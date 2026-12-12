@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palomares Software</title>
+<meta name="claude:search" content="A one-page website for an AI engineering consultancy that builds multi-agent systems, Model Context Protocol servers and LLM gateways. It opens with an illustrated hero of golden East Bay hills at dusk with a constellation of connected agent nodes and a kite-hawk logo, then lists services, selected work, background, approach and contact details. Also known as a company homepage, consultancy landing page or portfolio site.">
+<meta name="description" content="Palomares Software: hands-on agentic AI architecture and engineering. Multi-agent and A2A systems, MCP servers and apps, LLM gateways, private AI and healthcare document AI. Castro Valley, California.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#141a17,#eef1ec);--mute:light-dark(#4d5852,#a9b4ad);--panel:light-dark(#f3f1ea,#18201c);--line:light-dark(#dcd8cc,#2a342f);--gold:#e0a43a;--hill:light-dark(#2f4a3a,#24382c);--sky:#3b7dd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--hill) 92%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{opacity:1;text-decoration:underline}
+@media(max-width:640px){nav .links a:not(.cta){display:none}}
+nav .cta{background:var(--gold);color:#1b1408;padding:8px 14px;border-radius:999px;font-weight:600;opacity:1!important}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" width="40" height="40" alt="" style="border-radius:50%;border:2px solid var(--gold)">Palomares Software</a>
+  <div class="links"><a href="#build">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#approach">Approach</a><a class="cta" href="#contact">Contact</a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;background:linear-gradient(#1d3b5c,#3f6f8f 45%,#e7b866 100%);color:#fff;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(36px,5.2vw,58px);margin-bottom:18px}
+.hero p{font-size:clamp(16.5px,1.5vw,19px);max-width:56ch;margin:0 0 26px;color:#f3efe6}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:#fff;color:#16222b}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero svg.art{width:100%;height:auto;display:block}
+.hills{display:block;width:100%;height:auto;margin-top:-2px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg.art{max-width:520px;margin:0 auto}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Agentic AI, architected and built by hand.</h1>
+      <p>Palomares Software is an AI engineering consultancy in Castro Valley, California. Founder Charitha (CJ) Jayasuriya designs and codes multi-agent systems, MCP servers and LLM gateways, and takes them from prototype to secure production.</p>
+      <div class="btns"><a class="btn" href="#contact">Start a conversation</a><a class="btn ghost" href="https://github.com/cjayasur/mcp-tictactoe">See open-source work</a></div>
+    </div>
+    <svg class="art" viewBox="0 0 520 420" role="img" aria-label="A network of connected AI agents glowing above the hills at dusk">
+      <defs>
+        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe2f5"/></linearGradient>
+      </defs>
+      <circle cx="380" cy="300" r="150" fill="url(#sun)"/>
+      <g stroke="#ffffff" stroke-opacity=".55" stroke-width="2" fill="none">
+        <path d="M120 250 L230 190 L340 240 L430 170 M230 190 L250 300 L340 240 M120 250 L250 300 M230 190 L300 120 L430 170 M300 120 L340 240"/>
+      </g>
+      <g id="nodes"></g>
+      <g font-family="Inter,sans-serif" font-size="13" fill="#fff" font-weight="600">
+        <text x="96" y="282">planner</text><text x="206" y="178">router</text><text x="320" y="272">MCP tools</text><text x="408" y="160">memory</text><text x="230" y="330">gateway</text><text x="282" y="108">A2A</text>
+      </g>
+    </svg>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 C180 40 320 60 480 80 C640 100 760 30 940 50 C1100 68 1260 40 1440 70 V160 H0Z" fill="#c9923e"/>
+    <path d="M0 120 C200 80 380 110 560 105 C760 98 900 70 1080 92 C1240 110 1340 96 1440 104 V160 H0Z" fill="#8a6a35"/>
+    <path d="M0 140 C240 118 480 146 720 136 C960 126 1200 146 1440 132 V160 H0Z" fill="var(--hill)"/>
+  </svg>
+</header>
+
+<style>
+.dark{background:var(--hill);color:#eef1ec}
+.dark .lede{color:#c6d2c9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px}
+.card h3{font-size:20px;margin-bottom:8px;color:#fff}
+.card p{margin:0;color:#d4ddd6;font-size:15.5px}
+.card .k{display:inline-block;font:600 13px Inter,sans-serif;color:#1b1408;background:var(--gold);border-radius:999px;padding:2px 10px;margin-bottom:12px}
+</style>
+<section class="band dark" id="build">
+  <div class="wrap">
+    <h2>What we build</h2>
+    <p class="lede">Hands-on architecture and code for the systems that let AI agents act safely on real data and tools.</p>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.w{border-top:4px solid var(--gold);background:var(--panel);border-radius:0 0 14px 14px;padding:22px}
+.w .n{font:700 clamp(34px,4vw,46px) "Space Grotesk",sans-serif;color:var(--hill);line-height:1}
+:root[data-theme=dark] .w .n{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .w .n{color:var(--gold)}}
+.w .u{font-size:14px;color:var(--mute);margin-bottom:12px}
+.w h3{font-size:19px;margin-bottom:6px}
+.w p{margin:0;color:var(--mute);font-size:15.5px}
+.w a{color:var(--sky);font-weight:600}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="lede">Built with Claude Code and running on our own infrastructure. Figures come from the code; linked repos are public.</p>
+    <div class="work" id="wk"></div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about p{margin:0 0 14px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--gold)}
+.tl li{padding:0 0 16px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px}
+.tl span{color:var(--mute);font-size:15px}
+.alt{background:var(--panel)}
+</style>
+<section class="band alt" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>30+ years of production software</h2>
+      <p>Charitha (CJ) Jayasuriya is a hands-on AI systems architect whose career runs from Sun Microsystems and nearly a decade at Oracle to conversational AI at Uniphore and deep learning for healthcare fax digitization at Consensus.</p>
+      <p>In 2026 he has been a contract software engineer on Wells Fargo's AI platforms team, working on the conversational and agentic AI platform behind the Fargo virtual assistant, including LLM gateway and agent tool-calling work.</p>
+      <p>He builds what he designs: the MCP hub, agent platforms and model-serving stack described here are his own code. Earlier applied medical AI includes vision-language fine-tuning on chest X-ray reports, structured extraction from operative notes, and PHI redaction.</p>
+    </div>
+    <ul class="tl" id="tl"></ul>
+  </div>
+</section>
+
+<style>
+.ap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.ap h3{font-size:21px;margin-bottom:14px}
+.ap ul{margin:0;padding:0;list-style:none}
+.ap li{padding:12px 0;border-bottom:1px solid var(--line)}
+.ap li b{display:block}
+.ap li span{color:var(--mute);font-size:15.5px}
+</style>
+<section class="band" id="approach">
+  <div class="wrap">
+    <h2>Deep-domain AI, enhanced by human insight</h2>
+    <p class="lede">For healthcare, contact centers and other regulated industries: models tuned on your own data, aligned with human expertise, and built for compliance from the start.</p>
+    <div class="ap">
+      <div><h3>Our approach</h3><ul id="ap1"></ul></div>
+      <div><h3>The Palomares advantage</h3><ul id="ap2"></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--hill);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+.contact p{color:#d4ddd6;margin:0 0 10px;max-width:58ch}
+.cbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px;font-size:17px}
+.cbox div{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.cbox div:last-child{border:0}
+.cbox span{display:block;font-size:13px;color:#b8c6bc}
+.cbox a{color:#fff;font-weight:600}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build your agentic AI platform</h2>
+      <p>Available for contract (C2C) engagements, consulting and architecture reviews: whether you're automating document workflows, connecting LLMs to enterprise tools through MCP, or taking a multi-agent prototype to production.</p>
+    </div>
+    <div class="cbox">
+      <div><span>Email</span><a href="mailto:cj@palomaressoftware.com">cj@palomaressoftware.com</a></div>
+      <div><span>Phone</span><a href="tel:+19258582867">(925) 858-2867</a></div>
+      <div><span>Location</span>Castro Valley, California</div>
+      <div><span>Code</span><a href="https://github.com/cjayasur">github.com/cjayasur</a></div>
+    </div>
+  </div>
+</section>
+<footer>© <span id="yr"></span> Palomares Software · Castro Valley, California</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svc=[
+ ['Agents','Multi-agent & A2A systems','Orchestration, task delegation, state and memory across multi-step runs, and failure recovery.'],
+ ['MCP','Model Context Protocol','MCP servers, hubs and MCP Apps for ChatGPT and Claude: tool schema design, auth and safe tool surfaces.'],
+ ['Gateways','LLM gateways & routing','Cross-provider tool calling across Anthropic, OpenAI, Google and open-weight models, with guardrails, observability and cost control.'],
+ ['Private AI','On-prem models','Open-weight models served on your own GPUs with vLLM, for data that cannot leave your network.'],
+ ['Document AI','Healthcare document digitization','Fax and document AI: OCR, handwriting recognition, classification and field extraction with database validation.'],
+ ['Tuning','Domain-specific LLMs','Models fine-tuned on proprietary healthcare and enterprise data, aligned through human feedback.']
+];
+document.getElementById('svc').innerHTML=svc.map(([k,h,p])=>`<div class="card"><span class="k">${esc(k)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+const gh='https://github.com/cjayasur/';
+const wk=[
+ ['19','agent roles · 6 stages','DobbyAI multi-agent underwriting','Framework-free orchestration on the MCP SDK: an orchestrator splits one loan into 19 verification tasks on a transactional SQLite task board; workers claim tasks atomically, cite policy sections from RAG, and run under per-tool OAuth 2.1 scopes. Every state change is an audited row.','dobbyai-multi-agent'],
+ ['25','tools behind one endpoint','MCP Hub gateway','A FastMCP gateway with a MongoDB registry and Redis cache that namespaces downstream servers, health-gates them, and rewrites widget URIs so ChatGPT and Claude app widgets never drift.'],
+ ['1','React widget, two hosts','Tic-tac-toe MCP App','One React 18 codebase that runs in both ChatGPT (Apps SDK) and Claude (MCP Apps) through a hand-written host bridge. The server owns the board, so nobody can cheat.','mcp-tictactoe'],
+ ['3','API formats translated','DobbyAI LLM routing proxy','Lets Anthropic-format clients such as Claude Code drive OpenAI, Gemini or local models: full tool-call and SSE translation, alias routing, and a two-stage vision pipeline.','dobbyai-proxy-extensions'],
+ ['0','tools that move money','Read-only banking MCP App','A Plaid connector that reads and advises but never executes: owner-gated Keycloak auth, encrypted tokens at rest, and sensitive data kept out of the model context. Shown as architecture only.'],
+ ['OAuth 2.1','PKCE + client credentials','DobbyAI Agentic','A from-scratch coding agent: agentic tool loop, secure MCP server and client, three-tier identity and persistent-memory MCP, published as a teaching artifact.','dobbyai-agentic'],
+ ['0','errors, 3 axioms','mathlibslop','A formal archive for AI-generated Lean 4 proofs: entries are accepted only if they build cleanly and use nothing beyond Lean\'s standard axioms, with sha256-stamped certificates.','mathlibslop'],
+ ['2','GPU platforms on-prem','Private AI lab','Open-weight models served with vLLM and llama.cpp on an NVIDIA Blackwell box and dual RTX 3090s, powering the proxy, agents and MCP apps with no cloud dependency.']
+];
+document.getElementById('wk').innerHTML=wk.map(([n,u,h,p,r])=>`<div class="w"><div class="n">${esc(n)}</div><div class="u">${esc(u)}</div><h3>${esc(h)}</h3><p>${esc(p)}${r?` <a href="${gh+esc(r)}">github.com/cjayasur/${esc(r)}</a>`:''}</p></div>`).join('');
+const tl=[['Wells Fargo','AI platforms, Fargo virtual assistant (contract, 2026)'],['Palomares Software','Agentic AI, MCP and private AI (2024 to present)'],['Consensus Cloud Solutions','Deep learning for healthcare fax digitization'],['Uniphore','Principal engineer, conversational AI platform'],['Oracle','Nearly ten years of enterprise engineering'],['Sun Microsystems','Where it started']];
+document.getElementById('tl').innerHTML=tl.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+const ap1=[['Directly fine-tuned models','Open-source LLMs customized on your own datasets, including healthcare records, fax documents and enterprise data.'],['Human feedback (RLHF)','Human expertise in training aligns outputs with real-world expectations and regulatory compliance.'],['Autonomous AI agents','Agents that manage multi-step workflows from data collection and decision-making to task completion.'],['Continual learning','Systems that improve from new data and user interactions without downtime for retraining.'],['Cost-efficient LLMs','Efficient, high-performance models that deliver strong results at a fraction of the cost.']];
+const ap2=[['Speed & reliability','Fast, accurate responses from models tuned on your data, with fewer external dependencies.'],['Continuous improvement','Systems that learn and adapt in production.'],['Accessible innovation','High-end AI performance for budget-conscious teams.'],['Compliance first','Designed for regulated environments: HIPAA, GDPR and identity management with platforms like Keycloak.']];
+const li=a=>a.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+document.getElementById('ap1').innerHTML=li(ap1);
+document.getElementById('ap2').innerHTML=li(ap2);
+const nodes=[[120,250],[230,190],[340,240],[430,170],[250,300],[300,120]];
+document.getElementById('nodes').innerHTML=nodes.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="url(#node)" stroke="#1d3b5c" stroke-width="3"/>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
