@@ -5,11 +5,11 @@
   --mute: #9fb0a6;
   --panel: #131b17;
   --line: #233029;
-  --gold: #e0a43a;
-  --gold-soft: #f0c576;
-  --hill: #24382c;
-  --sky: #4f93e8;
-  --glow: rgba(224, 164, 58, 0.5);
+  --gold: #35b7c4;
+  --gold-soft: #7fdbe4;
+  --hill: #22403c;
+  --sky: #5b9bf0;
+  --glow: rgba(53, 183, 196, 0.45);
   color-scheme: dark;
 }
 
@@ -18,8 +18,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
   margin: 0;
   background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(224,164,58,.10), transparent 60%),
-    radial-gradient(900px 500px at 0% 10%, rgba(79,147,232,.08), transparent 55%),
+    radial-gradient(1200px 600px at 80% -10%, rgba(53,183,196,.10), transparent 60%),
+    radial-gradient(900px 500px at 0% 10%, rgba(91,155,240,.09), transparent 55%),
     var(--bg);
   color: var(--ink);
   font: 16.5px/1.65 Inter, system-ui, -apple-system, sans-serif;

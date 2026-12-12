@@ -20,16 +20,16 @@ export default function Constellation() {
         aria-label="A network of connected AI agents glowing above the East Bay hills at dusk">
         <defs>
           <radialGradient id="sun" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stopColor="#ffe9b0" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#e0a43a" stopOpacity="0" />
+            <stop offset="0" stopColor="#cdeef2" stopOpacity="0.85" />
+            <stop offset="1" stopColor="#35b7c4" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="node" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffffff" />
-            <stop offset="1" stopColor="#f0c576" />
+            <stop offset="1" stopColor="#7fdbe4" />
           </linearGradient>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1a2b3f" />
-            <stop offset="1" stopColor="#3a2e1a" />
+            <stop offset="0" stopColor="#15293f" />
+            <stop offset="1" stopColor="#133a39" />
           </linearGradient>
         </defs>
 
@@ -40,7 +40,7 @@ export default function Constellation() {
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} />
 
         {/* edges */}
-        <g stroke="#f0c576" strokeWidth="1.6" fill="none">
+        <g stroke="#7fdbe4" strokeWidth="1.6" fill="none">
           {EDGES.map(([a, b], i) => (
             <motion.line
               key={i}
@@ -74,9 +74,9 @@ export default function Constellation() {
         ))}
 
         {/* hills */}
-        <path d="M0 300 C120 265 260 288 400 300 C470 306 500 296 520 300 V360 H0Z" fill="#c9923e" opacity="0.9" />
-        <path d="M0 322 C150 300 300 322 430 318 C480 316 505 320 520 318 V360 H0Z" fill="#8a6a35" />
-        <path d="M0 342 C170 328 360 352 520 338 V360 H0Z" fill="#24382c" />
+        <path d="M0 300 C120 265 260 288 400 300 C470 306 500 296 520 300 V360 H0Z" fill="#2f8f88" opacity="0.85" />
+        <path d="M0 322 C150 300 300 322 430 318 C480 316 505 320 520 318 V360 H0Z" fill="#276b65" />
+        <path d="M0 342 C170 328 360 352 520 338 V360 H0Z" fill="#1c332e" />
       </svg>
     </div>
   )

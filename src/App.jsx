@@ -87,7 +87,7 @@ export default function App() {
             <p className="lede">
               Figures come from the code. Badges are honest: <b style={{ color: '#7fd1a6' }}>public</b> links
               to the open-source repo, <b style={{ color: '#9fb0a6' }}>private</b> is shown as
-              architecture, <b style={{ color: '#f0c576' }}>on-prem</b> runs on our own GPUs.
+              architecture, <b style={{ color: '#7fdbe4' }}>on-prem</b> runs on our own GPUs.
             </p>
           </Reveal>
           <div className="work">

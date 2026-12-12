@@ -131,4 +131,53 @@ export const consoleRuns = [
       { kind: 'done', text: 'We build on the wire, not just the SDK.' },
     ],
   },
+  {
+    label: 'LLM gateway routing',
+    steps: [
+      { kind: 'plan', text: 'Client speaks Anthropic format; the target model is OpenAI.' },
+      { kind: 'call', text: 'route(alias: "fast") → gpt-class model', tool: 'gateway' },
+      { kind: 'obs', text: 'translate tools[] + messages → OpenAI schema' },
+      { kind: 'call', text: 'stream SSE back; tool_calls → Anthropic tool_use', tool: 'gateway' },
+      { kind: 'meta', text: 'image part? two-stage vision: VL model describes, coder model acts' },
+      { kind: 'act', text: 'the client never knows it wasn’t talking to Anthropic' },
+      { kind: 'done', text: '3 provider formats, one wire — with guardrails and cost control.' },
+    ],
+  },
+  {
+    label: 'mathlibslop · proof gate',
+    steps: [
+      { kind: 'plan', text: 'An AI submitted a Lean 4 proof of a lemma. Trust nothing.' },
+      { kind: 'call', text: 'lake build entry.lean', tool: 'lean' },
+      { kind: 'obs', text: 'Build succeeded — 0 errors, 0 sorry' },
+      { kind: 'call', text: '#print axioms theorem', tool: 'lean' },
+      { kind: 'obs', text: 'depends on: propext, Classical.choice, Quot.sound' },
+      { kind: 'meta', text: 'only Lean’s 3 standard axioms → accept. Extra axiom or sorry → reject.' },
+      { kind: 'act', text: 'sha256-stamp a certificate; archive the entry' },
+      { kind: 'done', text: 'Correctness is machine-checked, not vibes.' },
+    ],
+  },
+  {
+    label: 'dual-host MCP widget',
+    steps: [
+      { kind: 'plan', text: 'One React widget must render in BOTH ChatGPT and Claude.' },
+      { kind: 'call', text: 'tools/call → structuredContent + _meta', tool: 'mcp' },
+      { kind: 'meta', text: 'ChatGPT: openai/outputTemplate → skybridge iframe, window.openai' },
+      { kind: 'meta', text: 'Claude: ui.resourceUri, text/html;profile=mcp-app, JSON-RPC/postMessage' },
+      { kind: 'obs', text: 'same board state, two different host contracts' },
+      { kind: 'act', text: 'a host bridge normalizes both; the server owns the truth' },
+      { kind: 'done', text: 'Write the widget once, render it in both hosts.' },
+    ],
+  },
+  {
+    label: 'healthcare document AI',
+    steps: [
+      { kind: 'plan', text: 'An inbound fax: a patient referral. Extract structured fields.' },
+      { kind: 'call', text: 'ocr(page) + handwriting recognition', tool: 'doc-ai' },
+      { kind: 'obs', text: 'patient, DOB, referring provider, ICD-10, requested study' },
+      { kind: 'call', text: 'validate against the records database', tool: 'doc-ai' },
+      { kind: 'meta', text: 'PHI is redacted before anything can leave the network' },
+      { kind: 'act', text: 'write a structured record; low-confidence fields go to a human' },
+      { kind: 'done', text: 'Runs on-prem — no PHI to the cloud.' },
+    ],
+  },
 ]
