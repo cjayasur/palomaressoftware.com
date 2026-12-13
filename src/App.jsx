@@ -50,6 +50,9 @@ export default function App() {
       <section className="band console-sec" id="live">
         <div className="wrap">
           <AgentConsole />
+          <p style={{ textAlign: 'center', marginTop: '28px' }}>
+            <a className="btn ghost" href="/stack/">See the architecture map →</a>
+          </p>
         </div>
       </section>
 

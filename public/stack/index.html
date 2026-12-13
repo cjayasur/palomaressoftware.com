@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Palomares · Agent Architecture</title>
+<meta name="description" content="Watch an agent request travel through a secure MCP stack — gateway, identity, model, tool hub — one hop at a time." />
+<style>
+:root{
+  --bg:#0b0f0d; --bg2:#0f1512; --ink:#eef1ec; --mute:#9fb0a6;
+  --panel:#131b17; --line:#233029; --accent:#35b7c4; --accent-soft:#7fdbe4;
+  --sky:#5b9bf0; --glow:rgba(53,183,196,.5); --green:#7fd1a6; --purple:#c08cf0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+  radial-gradient(1100px 560px at 82% -10%,rgba(53,183,196,.10),transparent 60%),
+  radial-gradient(800px 460px at 0% 8%,rgba(91,155,240,.08),transparent 55%),var(--bg);
+  color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px) 56px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:-.5px}
+.home{margin-left:auto;font:600 13px "JetBrains Mono",monospace;color:var(--mute);
+  text-decoration:none;border:1px solid var(--line);padding:7px 13px;border-radius:999px;transition:.18s}
+.home:hover{color:var(--ink);border-color:var(--accent)}
+.sub{color:var(--mute);margin:2px 0 20px;max-width:72ch;font-size:15px}
+.sub b{color:var(--accent-soft);font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:600 13.5px "JetBrains Mono",monospace;padding:9px 14px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:.18s}
+.tab[aria-selected=true]{background:var(--accent);color:#06211f;border-color:var(--accent)}
+.tab:hover{color:var(--ink)}
+.stage{position:relative;background:linear-gradient(180deg,#070a09,#0c110f);
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 40px 90px -46px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.03)}
+svg{display:block;width:100%;height:auto}
+.caption{display:flex;align-items:flex-start;gap:12px;padding:16px 20px;border-top:1px solid var(--line);
+  background:#0a0e0c;min-height:72px}
+.caption .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(53,183,196,.14);border:1px solid rgba(53,183,196,.4);color:var(--accent-soft);
+  font:700 13px "JetBrains Mono",monospace}
+.caption .txt{font-size:15.5px}
+.caption .trace{display:block;color:var(--mute);font-size:12.5px;margin-top:3px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;color:var(--mute);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+footer{margin-top:22px;color:var(--mute);font-size:13px}
+footer b{color:var(--accent-soft)}
+
+/* svg element styles */
+.edge{stroke:#2a403a;stroke-width:2;fill:none}
+.edge.trace{stroke:#223b3c;stroke-dasharray:3 7;stroke-width:1.5}
+.edge.active{stroke:var(--accent);stroke-width:3;filter:drop-shadow(0 0 6px var(--glow))}
+.chip rect{fill:var(--panel);stroke:var(--line);stroke-width:1.3;transition:.25s}
+.chip.hot rect{stroke:var(--accent);filter:drop-shadow(0 0 10px var(--glow))}
+.chip .t{fill:var(--ink);font:700 13.5px system-ui,sans-serif}
+.chip .s{fill:var(--mute);font:500 10.5px "JetBrains Mono",monospace}
+.chip .ic{font-size:15px}
+.trailDot{fill:var(--accent-soft)}
+#dobby .orb{fill:var(--accent);stroke:#eafcff;stroke-width:2;filter:drop-shadow(0 0 10px var(--glow))}
+#dobby .lbl{fill:#eafcff;font:700 11px "JetBrains Mono",monospace;text-anchor:middle}
+@media (prefers-reduced-motion:reduce){.edge.active{filter:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Agent Architecture — the request, one hop at a time</h1>
+    <a class="home" href="/">← palomaressoftware.com</a>
+  </header>
+  <p class="sub">The same flow as the console on the home page, drawn as a map. Watch
+    <b>the request</b> 🐕 trot through a secure MCP stack — an edge gateway, an identity check, an
+    LLM gateway, open-weight models, and a tool hub. No smoke, no mirrors: every hop is explicit.
+    Pick a scenario.</p>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <div class="stage">
+    <svg id="svg" viewBox="0 0 1060 560" role="img" aria-label="Animated map of a secure MCP agent stack">
+      <g id="edges"></g>
+      <g id="nodes"></g>
+      <g id="trail"></g>
+      <g id="dobby">
+        <circle class="orb" r="13"></circle>
+        <text class="lbl" y="-20">🐕 request</text>
+      </g>
+    </svg>
+    <div class="caption">
+      <div class="num" id="capnum">1</div>
+      <div><span class="txt" id="captxt">Loading…</span>
+        <span class="trace">Every hop carries a request ID and a W3C <code>traceparent</code> — fully traceable.</span></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:#35b7c4"></i> services</span>
+    <span><i class="dot" style="background:#5b9bf0"></i> model boxes</span>
+    <span><i class="dot" style="background:#7fd1a6"></i> MCP tools</span>
+    <span><i class="dot" style="background:#c08cf0"></i> auth / identity</span>
+  </div>
+
+  <footer>Generic architecture, open to anyone. The principle: <b>the server is the policy
+    enforcement point, the model is untrusted, and dangerous actions are proposed, never executed.</b></footer>
+</div>
+
+<script>
+const NODES = {
+  client:  {x:85,  y:290, ic:"💬", t:"Client",        s:"ChatGPT · Claude · web",   c:"#9fb0a6"},
+  trace:   {x:95,  y:110, ic:"📈", t:"Trace Log",      s:"request tracing",          c:"#9fb0a6"},
+  ident:{x:300, y:110, ic:"🔑", t:"Identity",       s:"OAuth 2.1",                c:"#c08cf0"},
+  edge:    {x:300, y:290, ic:"🛡️", t:"Edge Gateway",   s:"nginx + TLS",              c:"#35b7c4"},
+  router:  {x:520, y:290, ic:"🔀", t:"LLM Gateway",    s:"model router",             c:"#35b7c4"},
+  a2a:     {x:520, y:450, ic:"👥", t:"Agent Crew",     s:"workers · task board",     c:"#35b7c4"},
+  model:   {x:745, y:135, ic:"🧠", t:"Reasoning Model",s:"open-weight · on-prem",    c:"#5b9bf0"},
+  vision:  {x:965, y:115, ic:"🖼️", t:"Vision Model",   s:"VL · on-prem",             c:"#5b9bf0"},
+  hub:     {x:735, y:340, ic:"🧩", t:"MCP Hub",        s:"tool registry",            c:"#7fd1a6"},
+  memory:  {x:955, y:285, ic:"💾", t:"Memory",         s:"registry · cache",         c:"#35b7c4"},
+  servers: {x:945, y:440, ic:"🔧", t:"MCP Servers",    s:"tools & data",             c:"#7fd1a6"},
+};
+const EDGES = [
+  ["client","edge"],["edge","ident"],["edge","router"],["router","model"],
+  ["model","vision"],["router","a2a"],["router","hub"],["hub","servers"],
+  ["hub","memory"],["a2a","memory"],["a2a","hub"],["model","hub"],
+];
+const TRACE = [["edge","trace"],["router","trace"],["hub","trace"]];
+
+const SCEN = {
+  "banking (balance, no money moved)":[
+    ["client","A request comes in — from ChatGPT, Claude, or the web."],
+    ["edge","Hits the <b>edge gateway</b> — nginx terminates TLS."],
+    ["ident","nginx <code>auth_request</code> → <b>Identity</b> checks the caller's OAuth 2.1 token."],
+    ["router","Authorized. The <b>LLM gateway</b> takes over and routes by tier."],
+    ["model","Reasons on an <b>open-weight model</b>, served on-prem."],
+    ["hub","The model decides to call a tool → the <b>MCP Hub</b>."],
+    ["servers","Hub routes to the <b>banking</b> MCP server; it reads the real balance read-only."],
+    ["memory","Registry + session state cached in <b>memory</b>."],
+    ["client","Answer returns. The <b>handoff only proposes</b> a transfer — the model never moves money."],
+  ],
+  "vision (two-stage pipeline)":[
+    ["client","An image arrives with the prompt."],
+    ["router","The gateway spots an image part and splits the work by tier."],
+    ["vision","Stage 1: a <b>vision model</b> describes the image, on-prem."],
+    ["model","Stage 2: the <b>reasoning model</b> reasons over that description."],
+    ["hub","If it needs data, it calls a tool through the MCP hub."],
+    ["client","A grounded answer — the two-stage vision pipeline, entirely on-prem."],
+  ],
+  "underwriting crew (19 agents)":[
+    ["client","One loan file lands."],
+    ["a2a","An orchestrator splits it into <b>19 tasks</b>."],
+    ["memory","Tasks go on a transactional board; workers claim atomically (<code>BEGIN IMMEDIATE</code>)."],
+    ["hub","Each worker calls tools via MCP — under its own OAuth 2.1 scope."],
+    ["servers","Tools fetch documents and policy; RAG grounds every claim."],
+    ["memory","Each decision cites a policy § and writes an <b>audited row</b>."],
+    ["client","A fully replayable decision — auditable, not a black box."],
+  ],
+};
+
+const svgNS="http://www.w3.org/2000/svg";
+const CW=168, CH=46;
+function el(tag,attrs){const e=document.createElementNS(svgNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+
+// edges
+const gE=document.getElementById("edges");
+function addEdge(a,b,cls){const A=NODES[a],B=NODES[b];
+  const l=el("line",{x1:A.x,y1:A.y,x2:B.x,y2:B.y,class:cls});
+  l.dataset.key=a+"-"+b;gE.appendChild(l);}
+TRACE.forEach(([a,b])=>addEdge(a,b,"edge trace"));
+EDGES.forEach(([a,b])=>addEdge(a,b,"edge"));
+
+// nodes
+const gN=document.getElementById("nodes");
+for(const k in NODES){const n=NODES[k];
+  const g=el("g",{class:"chip",transform:`translate(${n.x},${n.y})`});g.dataset.key=k;
+  g.appendChild(el("rect",{x:-CW/2,y:-CH/2,width:CW,height:CH,rx:11}));
+  const ic=el("text",{class:"ic",x:-CW/2+15,y:3});ic.textContent=n.ic;g.appendChild(ic);
+  const t=el("text",{class:"t",x:-CW/2+34,y:-3});t.textContent=n.t;g.appendChild(t);
+  const s=el("text",{class:"s",x:-CW/2+34,y:13});s.textContent=n.s;g.appendChild(s);
+  // role color strip
+  g.appendChild(el("rect",{x:-CW/2,y:-CH/2,width:4,height:CH,rx:2,fill:n.c}));
+  gN.appendChild(g);
+}
+
+const dobby=document.getElementById("dobby");
+const gTrail=document.getElementById("trail");
+const capnum=document.getElementById("capnum"), captxt=document.getElementById("captxt");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+let scen=Object.keys(SCEN)[0], steps=SCEN[scen], seg=0, phase="intro", t0=null, lastTrail=0;
+const MOVE=1300, PAUSE=950, INTRO=700;
+function place(x,y){dobby.setAttribute("transform",`translate(${x},${y})`);}
+function easeIO(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;}
+
+function setActive(prev,cur){
+  document.querySelectorAll(".edge").forEach(e=>e.classList.remove("active"));
+  const sel=document.querySelector(`.edge[data-key="${prev}-${cur}"],.edge[data-key="${cur}-${prev}"]`);
+  if(sel)sel.classList.add("active");
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("hot"));
+  const hot=document.querySelector(`.chip[data-key="${cur}"]`);if(hot)hot.classList.add("hot");
+}
+function setCaption(i){capnum.textContent=i+1; captxt.innerHTML=steps[i][1]
+  .replace(/<code>/g,'<code class="mono" style="color:var(--accent-soft)">');}
+
+function trail(x,y,ts){ if(ts-lastTrail<70)return; lastTrail=ts;
+  const d=el("circle",{class:"trailDot",cx:x,cy:y,r:5,opacity:.55});
+  gTrail.appendChild(d); let o=.55;
+  const fade=setInterval(()=>{o-=.07;d.setAttribute("opacity",Math.max(0,o));
+    if(o<=0){clearInterval(fade);d.remove();}},40);
+}
+
+function start(newScen){
+  if(newScen){scen=newScen;steps=SCEN[scen];}
+  seg=0;phase="intro";t0=null;gTrail.innerHTML="";
+  const s=NODES[steps[0][0]];place(s.x,s.y);setCaption(0);setActive(steps[0][0],steps[0][0]);
+}
+
+function frame(ts){
+  if(t0==null)t0=ts;
+  const el0=ts-t0;
+  const from=NODES[steps[seg][0]], toIdx=(seg+1)%steps.length, to=NODES[steps[toIdx][0]];
+  if(phase==="intro"){
+    if(el0>=INTRO){phase="move";t0=ts;setCaption(toIdx);}
+  }else if(phase==="move"){
+    const noop=(from.x===to.x&&from.y===to.y);
+    const p=(reduce||noop)?1:Math.min(1,el0/MOVE), e=easeIO(p);
+    const x=from.x+(to.x-from.x)*e, y=from.y+(to.y-from.y)*e;
+    place(x,y);
+    if(!noop&&!reduce)trail(x,y,ts);
+    setActive(steps[seg][0],steps[toIdx][0]);
+    if(p>=1){phase="pause";t0=ts;}
+  }else{
+    if(el0>=PAUSE){seg=toIdx;phase="move";t0=ts;setCaption((seg+1)%steps.length);}
+  }
+  requestAnimationFrame(frame);
+}
+
+// tabs
+const tabs=document.getElementById("tabs");
+Object.keys(SCEN).forEach((name,i)=>{
+  const b=document.createElement("button");b.className="tab";b.role="tab";
+  b.setAttribute("aria-selected",i===0);b.textContent=name;
+  b.onclick=()=>{document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",false));
+    b.setAttribute("aria-selected",true);start(name);};
+  tabs.appendChild(b);
+});
+
+start();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
