@@ -17,6 +17,7 @@ export default function App() {
           </a>
           <div className="links">
             <a href="#live">Live</a>
+            <a href="/stack/">Architecture</a>
             <a href="#build">Services</a>
             <a href="#work">Work</a>
             <a href="#about">About</a>
